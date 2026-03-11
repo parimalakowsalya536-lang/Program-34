@@ -1,0 +1,15 @@
+def nextLargerElement(arr):
+    stack = []
+    result = [-1] * len(arr)
+
+    for i, val in enumerate(arr):
+        while stack and arr[stack[-1]] < val:
+            idx = stack.pop()
+            result[idx] = val
+        stack.append(i)
+    
+    return result
+
+# Input
+arr = [6, 8, 0, 1, 3]
+print(nextLargerElement(arr))  # Output: [8, -1, 1, 3, -1]
